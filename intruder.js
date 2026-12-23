@@ -291,7 +291,7 @@ stepIn.hidden=false;stepIn.onclick=e=>{keys=e.detail===0;enter()};$('#leave').on
 // Any link to the professional content works during the story too: it leaves the story and goes there.
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&!story.hidden){e.preventDefault();a.hash==='#hero'?leave():leave(a.hash.slice(1))}})
 
-new ResizeObserver(()=>root.style.setProperty('--hh',$('#top').offsetHeight+'px')).observe($('#top'))
+new ResizeObserver(()=>hero.style.setProperty('--hh',$('#top').offsetHeight+'px')).observe($('#top'))
 let sizing=0
 new ResizeObserver(()=>{cancelAnimationFrame(sizing);sizing=requestAnimationFrame(()=>{measure();if(slot&&!slot.done&&mode==='ab'){const b=abBox();Object.assign(slot,{x:b.x+31*b.s,y:b.y+9*b.s,r:6*b.s})}else if(slot&&mode==='ab'){const b=abBox();me.x=me.gx=b.x+31*b.s;me.y=me.gy=b.y+9*b.s;you.s=12*b.s}})}).observe(hero)
 measure();document.fonts.ready.then(()=>{measure();setTimeout(()=>story.hidden&&pluck(rest.x-rest.rx,rest.y-rest.ry,1100),1500)})
