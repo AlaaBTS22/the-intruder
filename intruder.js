@@ -234,9 +234,9 @@ function tick(now){ // what each chapter waits for
   else if(now-since>9000&&now-stillSince<200&&!misses){misses=1;note.textContent=t('كل حركة تطيل أثرك. توقّف.','Every move makes your trail longer. Hold still.')}}
  else if(chapter==='test'){if(!hint&&(misses>2||now-since>26000)){hint=true;note.textContent=t('انظر إلى الخط الأبيض.','Look at the white line.')}}
  else if(chapter==='build'&&now>armed){
-  const y=ropeY(weak)+gap.sag,ends=[[gap.a,y],[gap.b,y]],reach=touch?62:50,at=i=>Math.hypot(ends[i][0]-me.x,ends[i][1]-me.y)<reach
+  const y=ropeY(weak)+gap.sag,ends=[[gap.a,y],[gap.b,y]],reach=touch?62:50,at=(i,k=1)=>Math.hypot(ends[i][0]-me.x,ends[i][1]-me.y)<reach*k
   if(held<0){if(at(0))held=0;else if(at(1))held=1;if(held>=0)note.textContent=t('الطرف معك. خذه إلى الآخر.','You have it. Carry it to the other end.')}
-  else if(at(1-held))mend()}
+  else if(at(1-held,1.7))mend()}
  else if(chapter==='slot'&&!flight&&now>armed&&Math.hypot(me.x-slot.x,me.y-slot.y)<slot.r+26)take()
 }
 
