@@ -44,3 +44,12 @@
 }
 @media(max-width:350px){.tell{height:338px}}
 @media(max-height:560px){.tell{height:158px;grid-template-columns:auto minmax(0,1fr);gap:28px;padding-top:4px}.tell .word{font-size:48px}#say{font-size:18px}#note{font-size:14px;line-height:1.5;margin:0}.row{margin-top:4px;flex-wrap:nowrap}.moves{flex-wrap:nowrap}.moves .btn{min-height:44px}}
+
+/* recruiter brief: one reader, three tracks, then contact */
+#brief{width:min(720px,100% - 28px)}
+.b-base{margin-top:8px;color:var(--muted)}.b-base a{color:var(--fg);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.tracks{border:0;margin:18px 0 0}.tracks legend{font-weight:600;margin-bottom:10px}
+.track{display:none}#brief:has([value=soc]:checked) [data-t=soc],#brief:has([value=pen]:checked) [data-t=pen],#brief:has([value=dev]:checked) [data-t=dev]{display:block}
+#brief .track dl{margin-block:8px 0}#brief .track dl div{grid-template-columns:96px minmax(0,1fr)}#brief .track dd{font-weight:500}
+.b-talk{border-top:1px solid var(--line2);margin-top:8px;padding-top:16px}.b-talk h3{font-size:19px}.b-talk p{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+@media(max-width:600px){#brief .track dl div{grid-template-columns:minmax(0,1fr)}.tracks label{display:block;margin-inline-end:0}.tracks label>span{justify-content:center}}
