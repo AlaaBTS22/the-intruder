@@ -1,0 +1,46 @@
+/* The front and the story. Everything below the front keeps the approved styles in site.css. */
+:root{--hh:71px}
+#hero{position:relative;min-height:max(620px,calc(100svh - var(--hh)));display:grid;overflow:clip;isolation:isolate}
+#lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:pan-y}
+.front{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;pointer-events:none}
+.front a,.front button{pointer-events:auto}
+.front h1{font-size:clamp(46px,6.2vw,88px)}
+.front .btn{min-height:52px;padding-inline:24px;font-size:16px}
+.place{display:grid;place-items:center;height:140px}
+#step-in{display:grid;gap:2px;padding:16px 30px;text-align:center;border-radius:var(--r)}
+#step-in b{font:800 clamp(28px,2.6vw,38px)/1.35 var(--disp);color:var(--acc)}#step-in span{font-size:15px;color:var(--muted)}
+#step-in:hover b{color:var(--fg)}
+#you{position:fixed;left:0;top:0;width:12px;height:12px;overflow:visible;transform-origin:0 0;stroke:#bb9cff;stroke-width:3.5;fill:none;pointer-events:none;z-index:15;visibility:hidden}
+.out #you{visibility:visible}.out #logo-plus{visibility:hidden}
+#motto i{font-style:normal;transition:color .4s}#motto i.lit{color:var(--acc)}
+.plus{font-style:normal;transition:color .6s}.known .plus{color:var(--acc)}
+
+/* in the story the front page makes room; the header stays, so every section is one press away */
+.story{overflow-y:scroll}.story main>section:not(#hero),.story footer{display:none}
+.story #hero{height:calc(100dvh - var(--hh));min-height:0}
+.story .front{visibility:hidden;position:absolute;inset:0}
+.story .front h1{visibility:visible;clip-path:inset(50%)}
+.story #lines{touch-action:none;cursor:none}
+#story{position:absolute;inset:0;pointer-events:none}#story:focus{outline:0}
+#story button,#story a{pointer-events:auto}
+#leave{margin-inline-start:auto;color:var(--muted)}#leave:hover{color:var(--fg)}
+.tell{position:absolute;inset-inline:0;bottom:0;height:226px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;padding-top:14px}
+.tell .word{font:800 clamp(64px,10.5vw,150px)/.95 var(--lat);letter-spacing:-.055em;color:var(--fg);text-align:start}
+[dir=rtl] .tell .word{text-align:right}
+[data-act=enter] .word,[data-act=slot] .word{display:none}
+#say{font:800 clamp(22px,2.3vw,32px)/1.4 var(--disp)}
+#note{color:var(--muted);margin-top:4px;min-height:1.8em}
+.moves{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:0}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin-top:14px}
+@media(hover:none){.moves .line:hover{background:none;color:inherit;border-color:var(--line2)}}
+.moves .lnk{font-size:15px}
+@media(max-width:899px){
+ .front{grid-template-columns:minmax(0,1fr);align-content:start;padding-top:26px}
+ .place{height:340px}
+ .tell{height:306px;grid-template-columns:minmax(0,1fr);gap:2px;align-content:start}
+ .tell .word{font-size:clamp(44px,14vw,84px)}
+ #say{font-size:21px}#note{font-size:15px;line-height:1.6}
+ .story #nav{display:none}
+}
+@media(max-width:350px){.tell{height:338px}}
+@media(max-height:560px){.tell{height:158px;grid-template-columns:auto minmax(0,1fr);gap:28px;padding-top:4px}.tell .word{font-size:48px}#say{font-size:18px}#note{font-size:14px;line-height:1.5;margin:0}.row{margin-top:4px;flex-wrap:nowrap}.moves{flex-wrap:nowrap}.moves .btn{min-height:44px}}
